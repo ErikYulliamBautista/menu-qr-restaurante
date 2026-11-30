@@ -29,12 +29,12 @@
       "available": true
     },
     {
-      "id": "abrajados-vallecaucanos",
+      "id": "aborrajados-vallecaucanos",
       "name": "Aborrajados vallecaucanos",
       "description": "Plátano maduro relleno de queso campesino y bocadillo, rebosado y frito hasta dorar.",
       "price": 16000,
       "category": "entradas",
-      "image": "images/abrajados-vallecaucanos.jpg",
+      "image": "images/aborrajados-vallecaucanos.jpg",
       "dietary": ["vegetarian"],
       "allergens": ["gluten", "milk", "eggs"],
       "available": true
@@ -69,7 +69,7 @@
       "category": "platos-fuertes",
       "image": "images/cazuela-mariscos.jpg",
       "dietary": ["gluten_free"],
-      "allergens": ["shellfish", "fish"],
+      "allergens": ["crustaceans", "molluscs", "fish"],
       "available": true
     },
     {
@@ -113,7 +113,7 @@
       "category": "postres",
       "image": "images/arroz-con-leche.jpg",
       "dietary": ["vegetarian", "gluten_free"],
-      "allergens": ["milk"],
+      "allergens": ["milk", "sulphites"],
       "available": true
     },
     {
