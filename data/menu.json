@@ -1,0 +1,142 @@
+{
+  "categories": [
+    { "id": "entradas", "name": "Entradas" },
+    { "id": "platos-fuertes", "name": "Platos fuertes" },
+    { "id": "postres", "name": "Postres" },
+    { "id": "bebidas", "name": "Bebidas" }
+  ],
+  "items": [
+    {
+      "id": "empanadas-pipian",
+      "name": "Empanadas de pipián",
+      "description": "Tres empanadas de maíz rellenas de papa y pipián, con ají de maní.",
+      "price": 14000,
+      "category": "entradas",
+      "image": "images/empanadas-pipian.jpg",
+      "dietary": ["vegan", "gluten_free"],
+      "allergens": ["peanuts"],
+      "available": true
+    },
+    {
+      "id": "patacones-hogao-guacamole",
+      "name": "Patacones con hogao y guacamole",
+      "description": "Cuatro monedas crujientes de plátano verde servidas con hogao tradicional y guacamole fresco.",
+      "price": 15000,
+      "category": "entradas",
+      "image": "images/patacones-hogao-guacamole.jpg",
+      "dietary": ["vegan", "gluten_free"],
+      "allergens": [],
+      "available": true
+    },
+    {
+      "id": "abrajados-vallecaucanos",
+      "name": "Aborrajados vallecaucanos",
+      "description": "Plátano maduro relleno de queso campesino y bocadillo, rebosado y frito hasta dorar.",
+      "price": 16000,
+      "category": "entradas",
+      "image": "images/abrajados-vallecaucanos.jpg",
+      "dietary": ["vegetarian"],
+      "allergens": ["gluten", "milk", "eggs"],
+      "available": true
+    },
+    {
+      "id": "ajiaco-santafereno",
+      "name": "Ajiaco santafereño",
+      "description": "Sopa de tres papas con pollo, mazorca y guascas. Se sirve con crema de leche y alcaparras.",
+      "price": 32000,
+      "category": "platos-fuertes",
+      "image": "images/ajiaco-santafereno.jpg",
+      "dietary": ["gluten_free"],
+      "allergens": ["milk"],
+      "available": true
+    },
+    {
+      "id": "bandeja-paisa",
+      "name": "Bandeja paisa tradicional",
+      "description": "Fríjoles rojos, arroz blanco, chicharrón crocante, carne molida, chorizo, huevo frito, tajada de maduro, aguacate y arepa.",
+      "price": 38000,
+      "category": "platos-fuertes",
+      "image": "images/bandeja-paisa.jpg",
+      "dietary": ["gluten_free"],
+      "allergens": ["eggs"],
+      "available": true
+    },
+    {
+      "id": "cazuela-mariscos",
+      "name": "Cazuela de mariscos del Pacífico",
+      "description": "Camarones, calamares, mejillones y corvina cocidos en leche de coco y sofrito criollo, acompañados de arroz con coco.",
+      "price": 44000,
+      "category": "platos-fuertes",
+      "image": "images/cazuela-mariscos.jpg",
+      "dietary": ["gluten_free"],
+      "allergens": ["shellfish", "fish"],
+      "available": true
+    },
+    {
+      "id": "cazuela-frijoles-vegana",
+      "name": "Cazuela de fríjoles de la huerta",
+      "description": "Fríjoles cargamanto guisados con ahuyama, acompañados de arroz blanco, aguacate, plátano maduro y arepa de maíz.",
+      "price": 27000,
+      "category": "platos-fuertes",
+      "image": "images/cazuela-frijoles-vegana.jpg",
+      "dietary": ["vegan", "gluten_free"],
+      "allergens": [],
+      "available": true
+    },
+    {
+      "id": "tres-leches",
+      "name": "Torta de tres leches",
+      "description": "Bizcocho húmedo bañado en tres tipos de leche, con crema chantilly.",
+      "price": 16000,
+      "category": "postres",
+      "image": "images/tres-leches.jpg",
+      "dietary": ["vegetarian"],
+      "allergens": ["gluten", "milk", "eggs"],
+      "available": true
+    },
+    {
+      "id": "cuajada-con-melao",
+      "name": "Cuajada fresca con melao de panela",
+      "description": "Porción generosa de cuajada artesanal bañada en miel tibia de panela y clavos.",
+      "price": 13000,
+      "category": "postres",
+      "image": "images/cuajada-con-melao.jpg",
+      "dietary": ["vegetarian", "gluten_free"],
+      "allergens": ["milk"],
+      "available": true
+    },
+    {
+      "id": "arroz-con-leche",
+      "name": "Arroz con leche y canela",
+      "description": "Arroz cremoso cocido lentamente en leche entera con astillas de canela, uvas pasas y leche condensada.",
+      "price": 12000,
+      "category": "postres",
+      "image": "images/arroz-con-leche.jpg",
+      "dietary": ["vegetarian", "gluten_free"],
+      "allergens": ["milk"],
+      "available": true
+    },
+    {
+      "id": "limonada-coco",
+      "name": "Limonada de coco",
+      "description": "Limón fresco, crema de coco y hielo.",
+      "price": 12000,
+      "category": "bebidas",
+      "image": "images/limonada-coco.jpg",
+      "dietary": ["vegan", "gluten_free"],
+      "allergens": [],
+      "available": true
+    },
+    {
+      "id": "jugo-lulo",
+      "name": "Jugo natural de lulo",
+      "description": "Pulpa natural de lulo batida en agua fría con un toque de panela orgánica.",
+      "price": 9000,
+      "category": "bebidas",
+      "image": "images/jugo-lulo.jpg",
+      "dietary": ["vegan", "gluten_free"],
+      "allergens": [],
+      "available": true
+    }
+  ]
+}
