@@ -14,6 +14,26 @@ Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experienc
 - [ ] Documentación y wireframes
 - [ ] MVP
 
+## Wireframes
+
+> 📐 **Archivo interactivo:** [Ver wireframes en Figma](https://www.figma.com/design/nnH53HFe358QMDHOiCYFKX/Sin-t%C3%ADtulo?node-id=11-281&t=9m9e6a0xoKUgqEK2-1)
+
+### Flujo principal
+
+| Menú | Detalle del plato | Carrito |
+| :---: | :---: | :---: |
+| ![Menú](docs/wireframes/01-menu.png) | ![Detalle del plato](docs/wireframes/02-item-detail.png) | ![Carrito](docs/wireframes/03-cart.png) |
+
+| Alergias | Chatbot | Confirmación |
+| :---: | :---: | :---: |
+| ![Alergias](docs/wireframes/04-allergies.png) | ![Chatbot](docs/wireframes/05-chatbot.png) | ![Confirmación](docs/wireframes/06-confirmation.png) |
+
+### Estados alternativos y alertas
+
+| Plato agotado | Carrito vacío | Advertencia de alergia |
+| :---: | :---: | :---: |
+| ![Plato agotado](docs/wireframes/01-menu-plato-agotado.png) | ![Carrito vacío](docs/wireframes/03-cart-empty.png) | ![Advertencia de alergia](docs/wireframes/04-allergy-warning.png) |
+
 ## Licencia
 
 MIT
