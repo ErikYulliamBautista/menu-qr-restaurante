@@ -8,10 +8,16 @@ Aplicación web para que los comensales hagan su pedido escaneando un código QR
 
 Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experiencia del cliente ni la seguridad alimentaria.
 
+## ADR(Architecture Decision Record)
+- [ADR-0001: Hosting estatico y datos simulados](docs/adr/0001-hosting-estatico-y-datos-simulados.md)
+- [ADR-0002: Convención de idiomas](docs/adr/0002-convencion-de-idiomas.md)
+- [ADR-0003: Declarar las alergias al inicio del flujo](docs/adr/0003-alergias-al-inicio-del-flujo.md)
+- [ADR-0004: Notas por plato](docs/adr/0004-notas-por-plato.md)
+
 ## Estado
 
 - [x] Repositorio creado
-- [ ] Documentación y wireframes
+- [x] Documentación y wireframes
 - [ ] MVP
 
 ## Wireframes
