@@ -14,11 +14,11 @@ virtual responde dudas frecuentes.
 
 ## Usuarios
 
-| Usuario | Necesidad |
-|---|---|
-| Comensal | Pedir rápido desde el celular, a veces con alergias |
-| Cocina | Ver pedidos claros con las alergias destacadas |
-| Administrador | Editar menú, precios y disponibilidad |
+| Usuario       | Necesidad                                           |
+| ------------- | --------------------------------------------------- |
+| Comensal      | Pedir rápido desde el celular, a veces con alergias |
+| Cocina        | Ver pedidos claros con las alergias destacadas      |
+| Administrador | Editar menú, precios y disponibilidad               |
 
 ## Alcance
 
@@ -55,8 +55,8 @@ virtual responde dudas frecuentes.
 
 ## Riesgos
 
-| Riesgo | Mitigación |
-|---|---|
-| Un error con alergias puede causar daño real | Aviso claro de que la app no garantiza ausencia de alérgenos y flujo de confirmación con el personal |
-| Clientes sin celular o con poca experiencia digital | Mantener la opción de atención por mesero |
-| GitHub Pages no tiene backend | Ver ADR-0001 |
+| Riesgo                                              | Mitigación                                                                                           |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Un error con alergias puede causar daño real        | Aviso claro de que la app no garantiza ausencia de alérgenos y flujo de confirmación con el personal |
+| Clientes sin celular o con poca experiencia digital | Mantener la opción de atención por mesero                                                            |
+| GitHub Pages no tiene backend                       | Ver ADR-0001                                                                                         |
