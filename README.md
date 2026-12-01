@@ -14,12 +14,6 @@ Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experienc
 - [ADR-0003: Declarar las alergias al inicio del flujo](docs/adr/0003-alergias-al-inicio-del-flujo.md)
 - [ADR-0004: Notas por plato](docs/adr/0004-notas-por-plato.md)
 
-## Estado
-
-- [x] Repositorio creado
-- [x] Documentación y wireframes
-- [ ] MVP
-
 ## Wireframes
 
 > 📐 **Archivo interactivo:** [Ver wireframes en Figma](https://www.figma.com/design/nnH53HFe358QMDHOiCYFKX/Sin-t%C3%ADtulo?node-id=11-281&t=9m9e6a0xoKUgqEK2-1)
@@ -39,6 +33,43 @@ Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experienc
 | Plato agotado | Carrito vacío | Advertencia de alergia |
 | :---: | :---: | :---: |
 | ![Plato agotado](docs/wireframes/01-menu-plato-agotado.png) | ![Carrito vacío](docs/wireframes/03-cart-empty.png) | ![Advertencia de alergia](docs/wireframes/04-allergy-warning.png) |
+
+## Requisitos
+
+- Node.js 20.19 o superior (se desarrolla con Node 22)
+- npm
+
+## Cómo correrlo
+
+```bash
+git clone https://github.com/ErikYulliamBautista/menu-qr-restaurante.git
+cd menu-qr-restaurante
+npm install
+npm run dev
+```
+
+Abre `http://localhost:5173/menu-qr-restaurante/?mesa=7`.
+
+## Estructura del proyecto
+
+```text
+src/
+├── components/   # piezas reutilizables
+├── pages/        # pantallas completas
+├── hooks/        # lógica con estado reutilizable
+├── utils/        # funciones puras
+└── data/         # menu.json
+```
+
+## Stack
+
+React, Vite, TypeScript y Tailwind CSS.
+
+## Estado
+
+- [x] Repositorio creado
+- [x] Documentación y wireframes
+- [ ] MVP
 
 ## Licencia
 
