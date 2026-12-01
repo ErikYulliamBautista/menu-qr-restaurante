@@ -17,33 +17,33 @@ cambio debe reflejarse aquí.
 }
 ```
 
-| Clave | Tipo | Descripción |
-|---|---|---|
+| Clave        | Tipo                | Descripción                              |
+| ------------ | ------------------- | ---------------------------------------- |
 | `categories` | lista de categorías | Define las secciones del menú y su orden |
-| `items` | lista de platos | Todos los platos del restaurante |
+| `items`      | lista de platos     | Todos los platos del restaurante         |
 
 ## Categoría
 
-| Campo | Tipo | Obligatorio | Descripción |
-|---|---|---|---|
-| `id` | texto | Sí | Identificador único en minúsculas y con guiones (`platos-fuertes`) |
-| `name` | texto | Sí | Nombre visible para el cliente (`Platos fuertes`) |
+| Campo  | Tipo  | Obligatorio | Descripción                                                        |
+| ------ | ----- | ----------- | ------------------------------------------------------------------ |
+| `id`   | texto | Sí          | Identificador único en minúsculas y con guiones (`platos-fuertes`) |
+| `name` | texto | Sí          | Nombre visible para el cliente (`Platos fuertes`)                  |
 
 El **orden** de la lista define el orden en que se muestran las secciones.
 
 ## Plato
 
-| Campo | Tipo | Obligatorio | Descripción |
-|---|---|---|---|
-| `id` | texto | Sí | Identificador único y estable (`ajiaco-santafereno`). Se usa en el carrito y en los pedidos, por eso no debe cambiar aunque cambie el nombre |
-| `name` | texto | Sí | Nombre visible para el cliente |
-| `description` | texto | Sí | Ingredientes y preparación, en una o dos frases |
-| `price` | número entero | Sí | Precio en pesos colombianos (COP), sin decimales ni símbolos. Ejemplo: `32000` |
-| `category` | texto | Sí | Debe coincidir con el `id` de una categoría existente |
-| `image` | texto | Sí | Ruta relativa a la imagen (`images/ajiaco-santafereno.jpg`) |
-| `dietary` | lista de textos | Sí | Etiquetas dietéticas. Puede estar vacía (`[]`) |
-| `allergens` | lista de textos | Sí | Alérgenos que contiene el plato. Puede estar vacía (`[]`), pero **nunca debe omitirse** |
-| `available` | verdadero/falso | Sí | `false` oculta el plato o lo marca como agotado sin borrarlo |
+| Campo         | Tipo            | Obligatorio | Descripción                                                                                                                                  |
+| ------------- | --------------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`          | texto           | Sí          | Identificador único y estable (`ajiaco-santafereno`). Se usa en el carrito y en los pedidos, por eso no debe cambiar aunque cambie el nombre |
+| `name`        | texto           | Sí          | Nombre visible para el cliente                                                                                                               |
+| `description` | texto           | Sí          | Ingredientes y preparación, en una o dos frases                                                                                              |
+| `price`       | número entero   | Sí          | Precio en pesos colombianos (COP), sin decimales ni símbolos. Ejemplo: `32000`                                                               |
+| `category`    | texto           | Sí          | Debe coincidir con el `id` de una categoría existente                                                                                        |
+| `image`       | texto           | Sí          | Ruta relativa a la imagen (`images/ajiaco-santafereno.jpg`)                                                                                  |
+| `dietary`     | lista de textos | Sí          | Etiquetas dietéticas. Puede estar vacía (`[]`)                                                                                               |
+| `allergens`   | lista de textos | Sí          | Alérgenos que contiene el plato. Puede estar vacía (`[]`), pero **nunca debe omitirse**                                                      |
+| `available`   | verdadero/falso | Sí          | `false` oculta el plato o lo marca como agotado sin borrarlo                                                                                 |
 
 ### Por qué el precio es un entero
 
@@ -61,11 +61,11 @@ el plato fue revisado y no contiene ninguno de los 14 alérgenos.
 
 ## Etiquetas dietéticas (`dietary`)
 
-| Clave | Significado |
-|---|---|
-| `vegan` | Sin ningún ingrediente de origen animal |
-| `vegetarian` | Sin carne ni pescado; puede contener huevo o lácteos |
-| `gluten_free` | Sin trigo, cebada, centeno ni avena con gluten |
+| Clave         | Significado                                          |
+| ------------- | ---------------------------------------------------- |
+| `vegan`       | Sin ningún ingrediente de origen animal              |
+| `vegetarian`  | Sin carne ni pescado; puede contener huevo o lácteos |
+| `gluten_free` | Sin trigo, cebada, centeno ni avena con gluten       |
 
 Un plato vegano también es vegetariano, pero para evitar duplicados se
 etiqueta solo con `vegan`. Los filtros de la interfaz deben tenerlo en
@@ -77,22 +77,22 @@ Se usa una lista fija de 14 claves, basada en los alérgenos de
 declaración obligatoria en la Unión Europea. La interfaz muestra la
 traducción al español.
 
-| Clave | Español | Ejemplos |
-|---|---|---|
-| `gluten` | Gluten (cereales) | Trigo, cebada, centeno, avena |
-| `crustaceans` | Crustáceos | Camarón, langostino, cangrejo |
-| `eggs` | Huevo | Huevo y derivados |
-| `fish` | Pescado | Pescado y salsas con pescado |
-| `peanuts` | Maní | Maní y derivados |
-| `soybeans` | Soya | Soya, salsa de soya, tofu |
-| `milk` | Leche (lácteos) | Leche, queso, crema, mantequilla |
-| `tree_nuts` | Frutos secos | Almendras, nueces, avellanas, marañón |
-| `celery` | Apio | Apio y sus derivados |
-| `mustard` | Mostaza | Mostaza y sus derivados |
-| `sesame` | Sésamo | Ajonjolí y derivados |
-| `sulphites` | Sulfitos | Vino, vinagre, frutos secos deshidratados |
-| `lupin` | Altramuz | Harina de altramuz |
-| `molluscs` | Moluscos | Calamar, pulpo, almejas, mejillones |
+| Clave         | Español           | Ejemplos                                  |
+| ------------- | ----------------- | ----------------------------------------- |
+| `gluten`      | Gluten (cereales) | Trigo, cebada, centeno, avena             |
+| `crustaceans` | Crustáceos        | Camarón, langostino, cangrejo             |
+| `eggs`        | Huevo             | Huevo y derivados                         |
+| `fish`        | Pescado           | Pescado y salsas con pescado              |
+| `peanuts`     | Maní              | Maní y derivados                          |
+| `soybeans`    | Soya              | Soya, salsa de soya, tofu                 |
+| `milk`        | Leche (lácteos)   | Leche, queso, crema, mantequilla          |
+| `tree_nuts`   | Frutos secos      | Almendras, nueces, avellanas, marañón     |
+| `celery`      | Apio              | Apio y sus derivados                      |
+| `mustard`     | Mostaza           | Mostaza y sus derivados                   |
+| `sesame`      | Sésamo            | Ajonjolí y derivados                      |
+| `sulphites`   | Sulfitos          | Vino, vinagre, frutos secos deshidratados |
+| `lupin`       | Altramuz          | Harina de altramuz                        |
+| `molluscs`    | Moluscos          | Calamar, pulpo, almejas, mejillones       |
 
 Los textos de esta tabla en la columna "Español" son los que se mostrarán
 en la pantalla de selección de alergias.

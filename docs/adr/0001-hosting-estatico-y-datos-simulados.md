@@ -23,10 +23,10 @@ real entre cliente y cocina.
 
 ## Alternativas consideradas
 
-| Alternativa | Por qué se descartó |
-|---|---|
+| Alternativa                           | Por qué se descartó                                 |
+| ------------------------------------- | --------------------------------------------------- |
 | Backend propio (Node + base de datos) | Requiere hosting de pago y complica la demo pública |
-| Supabase/Firebase desde la v1 | Añade complejidad antes de validar la interfaz |
+| Supabase/Firebase desde la v1         | Añade complejidad antes de validar la interfaz      |
 
 ## Consecuencias
 

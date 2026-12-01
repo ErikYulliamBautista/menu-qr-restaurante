@@ -16,10 +16,10 @@ campo de notas general del pedido.
 
 ## Alternativas consideradas
 
-| Alternativa | Por qué se descartó |
-|---|---|
-| Una nota general para todo el pedido | Ambigua cuando hay varios platos |
-| Nota general y notas por plato | Duplica lugares donde escribir y puede generar instrucciones contradictorias |
+| Alternativa                          | Por qué se descartó                                                          |
+| ------------------------------------ | ---------------------------------------------------------------------------- |
+| Una nota general para todo el pedido | Ambigua cuando hay varios platos                                             |
+| Nota general y notas por plato       | Duplica lugares donde escribir y puede generar instrucciones contradictorias |
 
 ## Consecuencias
 

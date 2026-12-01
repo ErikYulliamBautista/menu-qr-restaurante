@@ -37,11 +37,11 @@ antes de ver el menú**.
 
 ## Alternativas consideradas
 
-| Alternativa | Por qué se descartó |
-|---|---|
-| Pedir las alergias después del carrito (diseño original) | El conflicto se descubre al final y obliga a rehacer el pedido |
-| Ocultar los platos en conflicto | Esconde información, el cliente no sabe por qué un plato desapareció y puede pensar que no existe |
-| Permitir "Continuar de todas formas" | Convierte la advertencia en un trámite que se salta sin leer |
+| Alternativa                                              | Por qué se descartó                                                                               |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Pedir las alergias después del carrito (diseño original) | El conflicto se descubre al final y obliga a rehacer el pedido                                    |
+| Ocultar los platos en conflicto                          | Esconde información, el cliente no sabe por qué un plato desapareció y puede pensar que no existe |
+| Permitir "Continuar de todas formas"                     | Convierte la advertencia en un trámite que se salta sin leer                                      |
 
 ## Consecuencias
 

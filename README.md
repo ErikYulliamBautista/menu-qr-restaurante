@@ -9,6 +9,7 @@ Aplicación web para que los comensales hagan su pedido escaneando un código QR
 Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experiencia del cliente ni la seguridad alimentaria.
 
 ## ADR(Architecture Decision Record)
+
 - [ADR-0001: Hosting estatico y datos simulados](docs/adr/0001-hosting-estatico-y-datos-simulados.md)
 - [ADR-0002: Convención de idiomas](docs/adr/0002-convencion-de-idiomas.md)
 - [ADR-0003: Declarar las alergias al inicio del flujo](docs/adr/0003-alergias-al-inicio-del-flujo.md)
@@ -20,18 +21,18 @@ Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experienc
 
 ### Flujo principal
 
-| Menú | Detalle del plato | Carrito |
-| :---: | :---: | :---: |
+|                 Menú                 |                    Detalle del plato                     |                 Carrito                 |
+| :----------------------------------: | :------------------------------------------------------: | :-------------------------------------: |
 | ![Menú](docs/wireframes/01-menu.png) | ![Detalle del plato](docs/wireframes/02-item-detail.png) | ![Carrito](docs/wireframes/03-cart.png) |
 
-| Alergias | Chatbot | Confirmación |
-| :---: | :---: | :---: |
+|                   Alergias                    |                  Chatbot                   |                     Confirmación                     |
+| :-------------------------------------------: | :----------------------------------------: | :--------------------------------------------------: |
 | ![Alergias](docs/wireframes/04-allergies.png) | ![Chatbot](docs/wireframes/05-chatbot.png) | ![Confirmación](docs/wireframes/06-confirmation.png) |
 
 ### Estados alternativos y alertas
 
-| Plato agotado | Carrito vacío | Advertencia de alergia |
-| :---: | :---: | :---: |
+|                        Plato agotado                        |                    Carrito vacío                    |                      Advertencia de alergia                       |
+| :---------------------------------------------------------: | :-------------------------------------------------: | :---------------------------------------------------------------: |
 | ![Plato agotado](docs/wireframes/01-menu-plato-agotado.png) | ![Carrito vacío](docs/wireframes/03-cart-empty.png) | ![Advertencia de alergia](docs/wireframes/04-allergy-warning.png) |
 
 ## Requisitos
