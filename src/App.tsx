@@ -1,5 +1,7 @@
 import menu from './data/menu.json'
 
+const unused = 123
+
 function App() {
   return (
     <main className="min-h-screen bg-gray-50 p-6">
