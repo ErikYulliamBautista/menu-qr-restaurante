@@ -3,6 +3,7 @@
 Aplicación web para que los comensales hagan su pedido escaneando un código QR en la mesa, indicando alergias y resolviendo dudas con un asistente virtual.
 
 > Proyecto en desarrollo (Sprint 0)
+**Demo en vivo:** https://erikyulliambautista.github.io/menu-qr-restaurante/?mesa=7
 
 ## Objetivo
 
