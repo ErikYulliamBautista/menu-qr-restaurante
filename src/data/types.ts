@@ -1,3 +1,5 @@
+import type { AllergenKey } from './allergens'
+
 export interface Category {
   id: string
   name: string
@@ -18,4 +20,9 @@ export interface MenuItem {
 export interface Menu {
   categories: Category[]
   items: MenuItem[]
+}
+
+export interface AllergyDeclaration {
+  allergens: AllergenKey[]
+  otherRestrictions: string
 }
