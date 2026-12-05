@@ -1,36 +1,38 @@
 import { useState } from 'react'
 import { menu } from './data/catalog'
-import type { AllergyDeclaration } from './data/types'
+import type { AllergyDeclaration, MenuItem } from './data/types'
+import { useCart } from './hooks/useCart'
 import { AllergyPage } from './pages/AllergyPage'
+import { CartPage } from './pages/CartPage'
 import { MenuPage } from './pages/MenuPage'
 import { loadDeclaration, saveDeclaration } from './utils/allergyStorage'
-import { groupByCategory } from './utils/menu'
+import { browserStorage } from './utils/browserStorage'
+import { cartItemCount, cartTotal, resolveLines } from './utils/cart'
+import { getDishState, groupByCategory } from './utils/menu'
 
 const groups = groupByCategory(menu)
-
-// Reading window.localStorage can throw in some browsers (blocked cookies)
-function browserStorage(): Storage | null {
-  try {
-    return window.localStorage
-  } catch {
-    return null
-  }
-}
+const storage = browserStorage()
+const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
 
 function App() {
   const [declaration, setDeclaration] = useState<AllergyDeclaration | null>(() =>
-    loadDeclaration(browserStorage()),
+    loadDeclaration(storage),
   )
   const [editing, setEditing] = useState(false)
-  // Temporary: replaced by the real cart in the cart issue
-  const [addedCount, setAddedCount] = useState(0)
+  const [view, setView] = useState<'menu' | 'cart'>('menu')
+  const cart = useCart(storage, orderableItemIds)
+
+  function goTo(next: 'menu' | 'cart') {
+    setView(next)
+    window.scrollTo(0, 0)
+  }
 
   if (declaration === null || editing) {
     return (
       <AllergyPage
         initial={declaration}
         onConfirm={(confirmed) => {
-          saveDeclaration(browserStorage(), confirmed)
+          saveDeclaration(storage, confirmed)
           setDeclaration(confirmed)
           setEditing(false)
         }}
@@ -39,18 +41,38 @@ function App() {
     )
   }
 
-  return (
-    <>
-      <MenuPage
-        groups={groups}
+  const resolved = resolveLines(cart.lines, menu.items)
+
+  // Safety net: even if the UI offered the button by mistake, a dish that is
+  // unavailable or conflicts with the declared allergies is never added.
+  function handleAdd(item: MenuItem) {
+    if (declaration && getDishState(item, declaration.allergens).action === 'add') {
+      cart.add(item.id)
+    }
+  }
+
+  if (view === 'cart') {
+    return (
+      <CartPage
+        lines={resolved}
         declaration={declaration}
-        onEditAllergies={() => setEditing(true)}
-        onAdd={() => setAddedCount((count) => count + 1)}
+        onBack={() => goTo('menu')}
+        onChangeQuantity={cart.changeQuantity}
+        onNoteChange={cart.setNote}
       />
-      <p className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white p-3 text-center text-sm">
-        Platos agregados (temporal): {addedCount}
-      </p>
-    </>
+    )
+  }
+
+  return (
+    <MenuPage
+      groups={groups}
+      declaration={declaration}
+      cartCount={cartItemCount(resolved)}
+      cartTotal={cartTotal(resolved)}
+      onEditAllergies={() => setEditing(true)}
+      onOpenCart={() => goTo('cart')}
+      onAdd={handleAdd}
+    />
   )
 }
 
