@@ -2,10 +2,13 @@ import { allergenLabel } from '../data/allergens'
 import type { AllergyDeclaration } from '../data/types'
 import { MAX_NOTE_LENGTH, MAX_QUANTITY, cartTotal, type ResolvedLine } from '../utils/cart'
 import { formatPrice, getDishState } from '../utils/menu'
+import { TableBadge } from '../components/TableBadge'
+import type { TableResult } from '../utils/table'
 
 interface CartPageProps {
   lines: ResolvedLine[]
   declaration: AllergyDeclaration
+  table: TableResult
   onBack: () => void
   onChangeQuantity: (lineId: string, delta: number) => void
   onNoteChange: (lineId: string, note: string) => void
@@ -17,6 +20,7 @@ const stepperButton =
 export function CartPage({
   lines,
   declaration,
+  table,
   onBack,
   onChangeQuantity,
   onNoteChange,
@@ -33,6 +37,9 @@ export function CartPage({
           ←
         </button>
         <h1 className="text-lg font-semibold">Tu pedido</h1>
+        <div className="ml-auto">
+          <TableBadge result={table} />
+        </div>
       </header>
 
       {lines.length === 0 ? (
