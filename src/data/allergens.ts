@@ -33,3 +33,7 @@ export const ALLERGEN_LABELS: Record<AllergenKey, string> = {
   lupin: 'Altramuz',
   molluscs: 'Moluscos',
 }
+
+export function allergenLabel(key: string): string {
+  return (ALLERGEN_LABELS as Record<string, string>)[key] ?? key
+}
