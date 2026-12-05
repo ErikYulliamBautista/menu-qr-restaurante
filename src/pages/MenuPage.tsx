@@ -3,6 +3,8 @@ import type { AllergyDeclaration, MenuItem } from '../data/types'
 import { CartButton } from '../components/CartButton'
 import { CategoryNav } from '../components/CategoryNav'
 import { DishCard } from '../components/DishCard'
+import { TableNotice } from '../components/TableNotice'
+import type { TableResult } from '../utils/table'
 import { getDishState, type CategoryGroup } from '../utils/menu'
 
 interface MenuPageProps {
@@ -10,6 +12,7 @@ interface MenuPageProps {
   declaration: AllergyDeclaration
   cartCount: number
   cartTotal: number
+  table: TableResult
   onEditAllergies: () => void
   onOpenCart: () => void
   onAdd: (item: MenuItem) => void
@@ -21,6 +24,7 @@ export function MenuPage({
   cartCount,
   cartTotal,
   onEditAllergies,
+  table,
   onOpenCart,
   onAdd,
 }: MenuPageProps) {
@@ -34,6 +38,9 @@ export function MenuPage({
       <header className="flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
         <div>
           <h1 className="text-lg font-bold text-emerald-700">Menú QR</h1>
+          <div className="my-1">
+            <TableNotice result={table} />
+          </div>
           <p className="text-sm text-gray-700">Alergias: {summary}</p>
           {declaration.otherRestrictions !== '' && (
             <p className="text-sm text-gray-700">
@@ -50,6 +57,8 @@ export function MenuPage({
           Editar
         </button>
       </header>
+
+      <TableNotice result={table} />
 
       <CategoryNav categories={groups.map((group) => group.category)} />
 

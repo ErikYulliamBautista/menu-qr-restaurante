@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { ALLERGEN_KEYS, ALLERGEN_LABELS } from '../data/allergens'
 import type { AllergyDeclaration } from '../data/types'
+import { TableBadge } from '../components/TableBadge'
+import { TableNotice } from '../components/TableNotice'
+import type { TableResult } from '../utils/table'
 import {
   EMPTY_SELECTION,
   buildDeclaration,
@@ -12,6 +15,7 @@ import {
 
 interface AllergyPageProps {
   initial: AllergyDeclaration | null
+  table: TableResult
   onConfirm: (declaration: AllergyDeclaration) => void
   onCancel?: () => void
 }
@@ -20,7 +24,7 @@ const optionClasses =
   'flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-gray-300 bg-white px-3 py-2 ' +
   'has-[:checked]:border-emerald-600 has-[:checked]:bg-emerald-50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-emerald-600'
 
-export function AllergyPage({ initial, onConfirm, onCancel }: AllergyPageProps) {
+export function AllergyPage({ initial, table, onConfirm, onCancel }: AllergyPageProps) {
   const [selection, setSelection] = useState(() =>
     initial ? selectionFromDeclaration(initial) : EMPTY_SELECTION,
   )
@@ -47,8 +51,11 @@ export function AllergyPage({ initial, onConfirm, onCancel }: AllergyPageProps) 
           </button>
         )}
         <h1 className="text-lg font-semibold">Alergias e intolerancias</h1>
+        <div className="ml-auto">
+          <TableBadge result={table} />
+        </div>
       </header>
-
+      <TableNotice result={table} />
       <main className="flex-1 space-y-4 px-4 py-4">
         <p className="text-gray-700">
           Cuéntanos qué no puedes comer. Te avisaremos en cada plato que lo contenga.

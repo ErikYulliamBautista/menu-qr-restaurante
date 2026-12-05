@@ -9,10 +9,12 @@ import { loadDeclaration, saveDeclaration } from './utils/allergyStorage'
 import { browserStorage } from './utils/browserStorage'
 import { cartItemCount, cartTotal, resolveLines } from './utils/cart'
 import { getDishState, groupByCategory } from './utils/menu'
+import { parseTable } from './utils/table'
 
 const groups = groupByCategory(menu)
 const storage = browserStorage()
 const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
+const table = parseTable(window.location.search)
 
 function App() {
   const [declaration, setDeclaration] = useState<AllergyDeclaration | null>(() =>
@@ -31,6 +33,7 @@ function App() {
     return (
       <AllergyPage
         initial={declaration}
+        table={table}
         onConfirm={(confirmed) => {
           saveDeclaration(storage, confirmed)
           setDeclaration(confirmed)
@@ -56,6 +59,7 @@ function App() {
       <CartPage
         lines={resolved}
         declaration={declaration}
+        table={table}
         onBack={() => goTo('menu')}
         onChangeQuantity={cart.changeQuantity}
         onNoteChange={cart.setNote}
@@ -67,6 +71,7 @@ function App() {
     <MenuPage
       groups={groups}
       declaration={declaration}
+      table={table}
       cartCount={cartItemCount(resolved)}
       cartTotal={cartTotal(resolved)}
       onEditAllergies={() => setEditing(true)}
