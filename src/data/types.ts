@@ -26,3 +26,10 @@ export interface AllergyDeclaration {
   allergens: AllergenKey[]
   otherRestrictions: string
 }
+
+export interface CartLine {
+  id: string
+  itemId: string
+  quantity: number
+  note: string
+}

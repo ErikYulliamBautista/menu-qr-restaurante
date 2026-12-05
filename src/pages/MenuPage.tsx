@@ -1,5 +1,6 @@
 import { allergenLabel } from '../data/allergens'
 import type { AllergyDeclaration, MenuItem } from '../data/types'
+import { CartButton } from '../components/CartButton'
 import { CategoryNav } from '../components/CategoryNav'
 import { DishCard } from '../components/DishCard'
 import { getDishState, type CategoryGroup } from '../utils/menu'
@@ -7,18 +8,29 @@ import { getDishState, type CategoryGroup } from '../utils/menu'
 interface MenuPageProps {
   groups: CategoryGroup[]
   declaration: AllergyDeclaration
+  cartCount: number
+  cartTotal: number
   onEditAllergies: () => void
+  onOpenCart: () => void
   onAdd: (item: MenuItem) => void
 }
 
-export function MenuPage({ groups, declaration, onEditAllergies, onAdd }: MenuPageProps) {
+export function MenuPage({
+  groups,
+  declaration,
+  cartCount,
+  cartTotal,
+  onEditAllergies,
+  onOpenCart,
+  onAdd,
+}: MenuPageProps) {
   const summary =
     declaration.allergens.length === 0
       ? 'ninguna'
       : declaration.allergens.map(allergenLabel).join(', ')
 
   return (
-    <div className="mx-auto min-h-screen max-w-md bg-gray-50 pb-20">
+    <div className="mx-auto min-h-screen max-w-md bg-gray-50 pb-24">
       <header className="flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
         <div>
           <h1 className="text-lg font-bold text-emerald-700">Menú QR</h1>
@@ -65,6 +77,8 @@ export function MenuPage({ groups, declaration, onEditAllergies, onAdd }: MenuPa
           </section>
         ))}
       </main>
+
+      <CartButton count={cartCount} total={cartTotal} onClick={onOpenCart} />
     </div>
   )
 }
