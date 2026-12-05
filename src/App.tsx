@@ -1,10 +1,14 @@
 import { useState } from 'react'
-import { ALLERGEN_LABELS } from './data/allergens'
-import menu from './data/menu.json'
+import { menu } from './data/catalog'
 import type { AllergyDeclaration } from './data/types'
 import { AllergyPage } from './pages/AllergyPage'
+import { MenuPage } from './pages/MenuPage'
 import { loadDeclaration, saveDeclaration } from './utils/allergyStorage'
+import { groupByCategory } from './utils/menu'
 
+const groups = groupByCategory(menu)
+
+// Reading window.localStorage can throw in some browsers (blocked cookies)
 function browserStorage(): Storage | null {
   try {
     return window.localStorage
@@ -18,6 +22,8 @@ function App() {
     loadDeclaration(browserStorage()),
   )
   const [editing, setEditing] = useState(false)
+  // Temporary: replaced by the real cart in the cart issue
+  const [addedCount, setAddedCount] = useState(0)
 
   if (declaration === null || editing) {
     return (
@@ -33,30 +39,18 @@ function App() {
     )
   }
 
-  const summary =
-    declaration.allergens.length === 0
-      ? 'ninguna'
-      : declaration.allergens.map((key) => ALLERGEN_LABELS[key]).join(', ')
-
   return (
-    <div className="mx-auto min-h-screen max-w-md bg-gray-50">
-      <header className="flex items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
-        <div>
-          <h1 className="text-lg font-bold text-emerald-700">Menú QR</h1>
-          <p className="text-sm text-gray-700">Alergias: {summary}</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => setEditing(true)}
-          className="min-h-11 rounded-lg border border-gray-300 px-4 font-medium"
-        >
-          Editar
-        </button>
-      </header>
-      <main className="p-4">
-        <p className="text-gray-600">{menu.items.length} platos cargados desde menu.json</p>
-      </main>
-    </div>
+    <>
+      <MenuPage
+        groups={groups}
+        declaration={declaration}
+        onEditAllergies={() => setEditing(true)}
+        onAdd={() => setAddedCount((count) => count + 1)}
+      />
+      <p className="fixed inset-x-0 bottom-0 border-t border-gray-200 bg-white p-3 text-center text-sm">
+        Platos agregados (temporal): {addedCount}
+      </p>
+    </>
   )
 }
 
