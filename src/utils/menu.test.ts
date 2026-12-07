@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { menu as realMenu } from '../data/catalog'
 import type { Menu, MenuItem } from '../data/types'
 import { formatPrice, getDishState, groupByCategory } from './menu'
+import { describeAllergens } from './menu'
 
 function dish(overrides: Partial<MenuItem>): MenuItem {
   return {
@@ -110,5 +111,49 @@ describe('formatPrice', () => {
 
   it('formats millions', () => {
     expect(formatPrice(1250000)).toBe('$1.250.000')
+  })
+})
+describe('describeAllergens', () => {
+  it('returns an empty list for a dish without allergens', () => {
+    expect(describeAllergens(dish({ allergens: [] }), ['milk'])).toEqual([])
+  })
+
+  it('marks the allergens that conflict with the declaration', () => {
+    expect(describeAllergens(dish({ allergens: ['gluten', 'milk'] }), ['milk'])).toEqual([
+      { key: 'milk', conflict: true },
+      { key: 'gluten', conflict: false },
+    ])
+  })
+
+  it('puts conflicts first and keeps the dish order inside each group', () => {
+    const item = dish({ allergens: ['gluten', 'milk', 'eggs', 'fish'] })
+    expect(describeAllergens(item, ['fish', 'milk']).map((info) => info.key)).toEqual([
+      'milk',
+      'fish',
+      'gluten',
+      'eggs',
+    ])
+  })
+
+  it('marks nothing when no allergens were declared', () => {
+    const result = describeAllergens(dish({ allergens: ['milk', 'eggs'] }), [])
+    expect(result.every((info) => !info.conflict)).toBe(true)
+    expect(result).toHaveLength(2)
+  })
+
+  it('does not return duplicates', () => {
+    expect(describeAllergens(dish({ allergens: ['milk', 'milk'] }), ['milk'])).toEqual([
+      { key: 'milk', conflict: true },
+    ])
+  })
+
+  it('lists every allergen of the real seafood stew', () => {
+    const stew = realMenu.items.find((item) => item.id === 'cazuela-mariscos')
+    expect(stew).toBeDefined()
+    expect(describeAllergens(stew!, ['crustaceans']).map((info) => info.key)).toEqual([
+      'crustaceans',
+      'molluscs',
+      'fish',
+    ])
   })
 })

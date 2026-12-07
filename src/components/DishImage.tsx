@@ -1,13 +1,18 @@
 import { useState } from 'react'
 
-export function DishImage({ src }: { src: string }) {
+interface DishImageProps {
+  src: string
+  className?: string
+}
+
+export function DishImage({ src, className = 'size-24' }: DishImageProps) {
   const [failed, setFailed] = useState(false)
 
   if (failed) {
     return (
       <div
         aria-hidden="true"
-        className="flex size-24 shrink-0 items-center justify-center rounded-lg bg-gray-200 text-3xl"
+        className={`flex shrink-0 items-center justify-center rounded-lg bg-gray-200 text-3xl ${className}`}
       >
         🍽️
       </div>
@@ -20,7 +25,7 @@ export function DishImage({ src }: { src: string }) {
       alt=""
       loading="lazy"
       onError={() => setFailed(true)}
-      className="size-24 shrink-0 rounded-lg object-cover"
+      className={`shrink-0 rounded-lg object-cover ${className}`}
     />
   )
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CartLine, MenuItem } from '../data/types'
+import { stepQuantity } from './cart'
 import {
   MAX_NOTE_LENGTH,
   MAX_QUANTITY,
@@ -173,5 +174,52 @@ describe('cartTotal and cartItemCount', () => {
       line({ id: 'l3', itemId: 'limonada', quantity: 1 }),
     ]
     expect(cartItemCount(resolveLines(lines, items))).toBe(4)
+  })
+})
+describe('addToCart with a quantity', () => {
+  it('adds a new line with the requested quantity', () => {
+    expect(addToCart([], 'a', 3)).toEqual([{ id: 'l1', itemId: 'a', quantity: 3, note: '' }])
+  })
+
+  it('adds the quantity to an existing line without a note', () => {
+    expect(addToCart([line({ quantity: 2 })], 'a', 3)).toEqual([line({ quantity: 5 })])
+  })
+
+  it('creates a separate line when the existing line has a note', () => {
+    const lines = [line({ note: 'sin ají' })]
+    expect(addToCart(lines, 'a', 2)).toEqual([
+      line({ note: 'sin ají' }),
+      { id: 'l2', itemId: 'a', quantity: 2, note: '' },
+    ])
+  })
+
+  it('caps a new line at the maximum quantity', () => {
+    expect(addToCart([], 'a', MAX_QUANTITY + 5)[0].quantity).toBe(MAX_QUANTITY)
+  })
+
+  it('caps the sum with an existing line at the maximum quantity', () => {
+    expect(addToCart([line({ quantity: MAX_QUANTITY - 1 })], 'a', 5)[0].quantity).toBe(MAX_QUANTITY)
+  })
+
+  it.each([0, -1, 1.5, Number.NaN])('ignores the invalid quantity %s', (quantity) => {
+    expect(addToCart([line()], 'a', quantity)).toEqual([line()])
+  })
+})
+
+describe('stepQuantity', () => {
+  it('increases the quantity', () => {
+    expect(stepQuantity(1, 1)).toBe(2)
+  })
+
+  it('decreases the quantity', () => {
+    expect(stepQuantity(3, -1)).toBe(2)
+  })
+
+  it('never goes below one', () => {
+    expect(stepQuantity(1, -1)).toBe(1)
+  })
+
+  it('never goes above the maximum', () => {
+    expect(stepQuantity(MAX_QUANTITY, 1)).toBe(MAX_QUANTITY)
   })
 })

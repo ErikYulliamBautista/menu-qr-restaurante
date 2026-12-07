@@ -29,10 +29,14 @@ export function changeQuantity(
   })
 }
 
-export function addToCart(lines: readonly CartLine[], itemId: string): CartLine[] {
+export function addToCart(lines: readonly CartLine[], itemId: string, quantity = 1): CartLine[] {
+  if (!Number.isInteger(quantity) || quantity < 1) return [...lines]
   const existing = lines.find((line) => line.itemId === itemId && line.note === '')
-  if (existing) return changeQuantity(lines, existing.id, 1)
-  return [...lines, { id: nextLineId(lines), itemId, quantity: 1, note: '' }]
+  if (existing) return changeQuantity(lines, existing.id, quantity)
+  return [
+    ...lines,
+    { id: nextLineId(lines), itemId, quantity: Math.min(MAX_QUANTITY, quantity), note: '' },
+  ]
 }
 
 export function setNote(lines: readonly CartLine[], lineId: string, note: string): CartLine[] {
@@ -62,4 +66,7 @@ export function cartTotal(lines: readonly ResolvedLine[]): number {
 
 export function cartItemCount(lines: readonly ResolvedLine[]): number {
   return lines.reduce((sum, resolved) => sum + resolved.line.quantity, 0)
+}
+export function stepQuantity(current: number, delta: number): number {
+  return Math.min(MAX_QUANTITY, Math.max(1, current + delta))
 }
