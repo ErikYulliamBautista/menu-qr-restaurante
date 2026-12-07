@@ -12,7 +12,8 @@ export function useCart(storage: Storage | null, orderableItemIds: readonly stri
 
   return {
     lines,
-    add: (itemId: string) => setLines((current) => addToCart(current, itemId)),
+    add: (itemId: string, quantity = 1) =>
+      setLines((current) => addToCart(current, itemId, quantity)),
     changeQuantity: (lineId: string, delta: number) =>
       setLines((current) => changeQuantity(current, lineId, delta)),
     setNote: (lineId: string, note: string) =>

@@ -9,9 +9,10 @@ interface DishCardProps {
   item: MenuItem
   state: DishState
   onAdd: (item: MenuItem) => void
+  onOpen: (item: MenuItem) => void
 }
 
-export function DishCard({ item, state, onAdd }: DishCardProps) {
+export function DishCard({ item, state, onAdd, onOpen }: DishCardProps) {
   const [asked, setAsked] = useState(false)
   const hasConflict = state.conflicts.length > 0
 
@@ -24,7 +25,16 @@ export function DishCard({ item, state, onAdd }: DishCardProps) {
       <div className="flex gap-3">
         <DishImage src={item.image} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-semibold">{item.name}</h3>
+          <h3 className="font-semibold">
+            <button
+              type="button"
+              onClick={() => onOpen(item)}
+              className="min-h-11 text-left underline decoration-gray-400 underline-offset-2"
+            >
+              {item.name}
+              <span className="sr-only"> (ver detalle)</span>
+            </button>
+          </h3>
           <p className="mt-1 line-clamp-3 text-sm text-gray-700">{item.description}</p>
           {item.dietary.length > 0 && (
             <ul className="mt-2 flex flex-wrap gap-1">

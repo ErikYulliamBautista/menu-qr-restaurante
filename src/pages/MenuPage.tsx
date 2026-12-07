@@ -22,6 +22,7 @@ interface MenuPageProps {
   onFiltersChange: (filters: MenuFilters) => void
   onEditAllergies: () => void
   onOpenCart: () => void
+  onOpenDish: (item: MenuItem) => void
   onAdd: (item: MenuItem) => void
 }
 
@@ -37,6 +38,7 @@ export function MenuPage({
   onFiltersChange,
   onEditAllergies,
   onOpenCart,
+  onOpenDish,
   onAdd,
 }: MenuPageProps) {
   const summary =
@@ -110,6 +112,7 @@ export function MenuPage({
                   key={item.id}
                   item={item}
                   state={getDishState(item, declaration.allergens)}
+                  onOpen={onOpenDish}
                   onAdd={onAdd}
                 />
               ))}
