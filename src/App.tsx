@@ -8,13 +8,13 @@ import { MenuPage } from './pages/MenuPage'
 import { loadDeclaration, saveDeclaration } from './utils/allergyStorage'
 import { browserStorage } from './utils/browserStorage'
 import { cartItemCount, cartTotal, resolveLines } from './utils/cart'
+import { EMPTY_FILTERS, filterItems, type MenuFilters } from './utils/filters'
 import { getDishState, groupByCategory } from './utils/menu'
 import { parseTable } from './utils/table'
 
-const groups = groupByCategory(menu)
 const storage = browserStorage()
-const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
 const table = parseTable(window.location.search)
+const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
 
 function App() {
   const [declaration, setDeclaration] = useState<AllergyDeclaration | null>(() =>
@@ -22,6 +22,7 @@ function App() {
   )
   const [editing, setEditing] = useState(false)
   const [view, setView] = useState<'menu' | 'cart'>('menu')
+  const [filters, setFilters] = useState<MenuFilters>(EMPTY_FILTERS)
   const cart = useCart(storage, orderableItemIds)
 
   function goTo(next: 'menu' | 'cart') {
@@ -67,13 +68,20 @@ function App() {
     )
   }
 
+  const visibleItems = filterItems(menu.items, filters)
+  const groups = groupByCategory({ categories: menu.categories, items: visibleItems })
+
   return (
     <MenuPage
       groups={groups}
       declaration={declaration}
       table={table}
+      filters={filters}
+      resultCount={visibleItems.length}
+      totalCount={menu.items.length}
       cartCount={cartItemCount(resolved)}
       cartTotal={cartTotal(resolved)}
+      onFiltersChange={setFilters}
       onEditAllergies={() => setEditing(true)}
       onOpenCart={() => goTo('cart')}
       onAdd={handleAdd}

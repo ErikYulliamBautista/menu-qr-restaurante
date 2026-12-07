@@ -3,16 +3,23 @@ import type { AllergyDeclaration, MenuItem } from '../data/types'
 import { CartButton } from '../components/CartButton'
 import { CategoryNav } from '../components/CategoryNav'
 import { DishCard } from '../components/DishCard'
+import { FilterBar } from '../components/FilterBar'
+import { TableBadge } from '../components/TableBadge'
 import { TableNotice } from '../components/TableNotice'
-import type { TableResult } from '../utils/table'
+import { EMPTY_FILTERS, type MenuFilters } from '../utils/filters'
 import { getDishState, type CategoryGroup } from '../utils/menu'
+import type { TableResult } from '../utils/table'
 
 interface MenuPageProps {
   groups: CategoryGroup[]
   declaration: AllergyDeclaration
+  table: TableResult
+  filters: MenuFilters
+  resultCount: number
+  totalCount: number
   cartCount: number
   cartTotal: number
-  table: TableResult
+  onFiltersChange: (filters: MenuFilters) => void
   onEditAllergies: () => void
   onOpenCart: () => void
   onAdd: (item: MenuItem) => void
@@ -21,10 +28,14 @@ interface MenuPageProps {
 export function MenuPage({
   groups,
   declaration,
+  table,
+  filters,
+  resultCount,
+  totalCount,
   cartCount,
   cartTotal,
+  onFiltersChange,
   onEditAllergies,
-  table,
   onOpenCart,
   onAdd,
 }: MenuPageProps) {
@@ -39,7 +50,7 @@ export function MenuPage({
         <div>
           <h1 className="text-lg font-bold text-emerald-700">Menú QR</h1>
           <div className="my-1">
-            <TableNotice result={table} />
+            <TableBadge result={table} />
           </div>
           <p className="text-sm text-gray-700">Alergias: {summary}</p>
           {declaration.otherRestrictions !== '' && (
@@ -57,12 +68,32 @@ export function MenuPage({
           Editar
         </button>
       </header>
-
       <TableNotice result={table} />
 
-      <CategoryNav categories={groups.map((group) => group.category)} />
+      <FilterBar
+        filters={filters}
+        onChange={onFiltersChange}
+        resultCount={resultCount}
+        totalCount={totalCount}
+      />
+
+      {groups.length > 0 && <CategoryNav categories={groups.map((group) => group.category)} />}
 
       <main className="space-y-6 px-4 py-4">
+        {groups.length === 0 && (
+          <div className="py-10 text-center">
+            <p className="text-lg font-semibold">No encontramos platos con esos filtros</p>
+            <p className="mt-1 text-gray-700">Prueba con otra búsqueda o quita algún filtro.</p>
+            <button
+              type="button"
+              onClick={() => onFiltersChange(EMPTY_FILTERS)}
+              className="mt-4 min-h-11 rounded-lg bg-emerald-700 px-6 font-semibold text-white"
+            >
+              Limpiar filtros
+            </button>
+          </div>
+        )}
+
         {groups.map(({ category, items }) => (
           <section
             key={category.id}
