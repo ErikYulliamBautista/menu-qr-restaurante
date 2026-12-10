@@ -64,7 +64,6 @@ function parseOrder(value: unknown): Order | null {
   }
 }
 
-// History is not critical, so a bad entry is dropped on its own
 export function parseOrders(raw: string | null): Order[] {
   if (raw === null) return []
   try {
