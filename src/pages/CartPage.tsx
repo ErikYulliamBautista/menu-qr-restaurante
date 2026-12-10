@@ -3,12 +3,15 @@ import type { AllergyDeclaration } from '../data/types'
 import { MAX_NOTE_LENGTH, MAX_QUANTITY, cartTotal, type ResolvedLine } from '../utils/cart'
 import { formatPrice, getDishState } from '../utils/menu'
 import { TableBadge } from '../components/TableBadge'
+import type { CartConflict } from '../utils/cartConflicts'
 import type { TableResult } from '../utils/table'
 
 interface CartPageProps {
   lines: ResolvedLine[]
   declaration: AllergyDeclaration
   table: TableResult
+  conflicts: CartConflict[]
+  onResolveConflicts: () => void
   onBack: () => void
   onChangeQuantity: (lineId: string, delta: number) => void
   onNoteChange: (lineId: string, note: string) => void
@@ -22,6 +25,8 @@ export function CartPage({
   declaration,
   table,
   onBack,
+  conflicts,
+  onResolveConflicts,
   onChangeQuantity,
   onNoteChange,
 }: CartPageProps) {
@@ -56,6 +61,24 @@ export function CartPage({
       ) : (
         <>
           <main className="flex-1 space-y-3 px-4 py-4">
+            {conflicts.length > 0 && (
+              <div role="alert" className="rounded-md bg-amber-100 p-3 text-amber-900">
+                <p className="font-semibold">
+                  ⚠️{' '}
+                  {conflicts.length === 1
+                    ? '1 plato de tu pedido'
+                    : `${conflicts.length} platos de tu pedido`}{' '}
+                  contiene alérgenos que marcaste.
+                </p>
+                <button
+                  type="button"
+                  onClick={onResolveConflicts}
+                  className="mt-2 min-h-11 rounded-lg bg-amber-700 px-4 font-semibold text-white"
+                >
+                  Resolver conflictos
+                </button>
+              </div>
+            )}
             <ul className="space-y-3">
               {lines.map(({ line, item, subtotal }) => {
                 const conflicts = getDishState(item, declaration.allergens).conflicts
