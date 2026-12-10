@@ -71,7 +71,7 @@ React, Vite, TypeScript y Tailwind CSS.
 
 - [x] Repositorio creado
 - [x] Documentación y wireframes
-- [ ] MVP
+- [x] MVP de menú, alergias y carrito
 
 ## Licencia
 
