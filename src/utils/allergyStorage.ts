@@ -9,16 +9,18 @@ function isAllergenKey(value: unknown): value is AllergenKey {
   return typeof value === 'string' && (ALLERGEN_KEYS as readonly string[]).includes(value)
 }
 
-// Anything invalid becomes null, which makes the app ask again (fail safe)
+export function toDeclaration(data: unknown): AllergyDeclaration | null {
+  if (typeof data !== 'object' || data === null) return null
+  const { allergens, otherRestrictions } = data as Record<string, unknown>
+  if (!Array.isArray(allergens) || !allergens.every(isAllergenKey)) return null
+  if (typeof otherRestrictions !== 'string') return null
+  return { allergens, otherRestrictions }
+}
+
 export function parseDeclaration(raw: string | null): AllergyDeclaration | null {
   if (raw === null) return null
   try {
-    const data: unknown = JSON.parse(raw)
-    if (typeof data !== 'object' || data === null) return null
-    const { allergens, otherRestrictions } = data as Record<string, unknown>
-    if (!Array.isArray(allergens) || !allergens.every(isAllergenKey)) return null
-    if (typeof otherRestrictions !== 'string') return null
-    return { allergens, otherRestrictions }
+    return toDeclaration(JSON.parse(raw))
   } catch {
     return null
   }

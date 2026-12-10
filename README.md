@@ -16,6 +16,7 @@ Reducir la dependencia de meseros para tomar pedidos sin sacrificar la experienc
 - [ADR-0003: Declarar las alergias al inicio del flujo](docs/adr/0003-alergias-al-inicio-del-flujo.md)
 - [ADR-0004: Notas por plato](docs/adr/0004-notas-por-plato.md)
 - [ADR-0005: hablar con el personal](docs/adr/0005-hablar-con-el-personal-en-la-v1.md)
+- [ADR-0006: pedido como instantanea](docs/adr/0006-pedido-como-instantanea.md)
 
 ## Wireframes
 
