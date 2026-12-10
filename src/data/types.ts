@@ -1,5 +1,7 @@
 import type { AllergenKey } from './allergens'
 
+export type OrderStatus = 'received' | 'preparing' | 'ready'
+
 export interface Category {
   id: string
   name: string
@@ -32,4 +34,23 @@ export interface CartLine {
   itemId: string
   quantity: number
   note: string
+}
+
+export interface OrderLine {
+  itemId: string
+  name: string
+  unitPrice: number
+  quantity: number
+  note: string
+  allergens: string[]
+}
+
+export interface Order {
+  number: number
+  table: number
+  createdAt: string
+  lines: OrderLine[]
+  allergies: AllergyDeclaration
+  total: number
+  status: OrderStatus
 }

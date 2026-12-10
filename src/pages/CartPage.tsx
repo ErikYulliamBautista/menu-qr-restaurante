@@ -5,16 +5,19 @@ import { formatPrice, getDishState } from '../utils/menu'
 import { TableBadge } from '../components/TableBadge'
 import type { CartConflict } from '../utils/cartConflicts'
 import type { TableResult } from '../utils/table'
+import { BLOCKER_MESSAGES, type SubmitBlocker } from '../utils/order'
 
 interface CartPageProps {
   lines: ResolvedLine[]
   declaration: AllergyDeclaration
   table: TableResult
   conflicts: CartConflict[]
+  blockers: SubmitBlocker[]
   onResolveConflicts: () => void
   onBack: () => void
   onChangeQuantity: (lineId: string, delta: number) => void
   onNoteChange: (lineId: string, note: string) => void
+  onSubmit: () => void
 }
 
 const stepperButton =
@@ -26,9 +29,11 @@ export function CartPage({
   table,
   onBack,
   conflicts,
+  blockers,
   onResolveConflicts,
   onChangeQuantity,
   onNoteChange,
+  onSubmit,
 }: CartPageProps) {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col bg-gray-50">
@@ -147,9 +152,27 @@ export function CartPage({
             </p>
           </main>
 
-          <footer className="sticky bottom-0 flex items-center justify-between border-t border-gray-200 bg-white p-4">
-            <span className="text-lg font-semibold">Total</span>
-            <span className="text-lg font-bold">{formatPrice(cartTotal(lines))}</span>
+          <footer className="sticky bottom-0 space-y-2 border-t border-gray-200 bg-white p-4">
+            <div className="flex items-center justify-between">
+              <span className="text-lg font-semibold">Total</span>
+              <span className="text-lg font-bold">{formatPrice(cartTotal(lines))}</span>
+            </div>
+            {blockers.length > 0 && (
+              <ul id="submit-blockers" className="space-y-1 text-sm text-amber-900">
+                {blockers.map((blocker) => (
+                  <li key={blocker}>⚠️ {BLOCKER_MESSAGES[blocker]}</li>
+                ))}
+              </ul>
+            )}
+            <button
+              type="button"
+              onClick={onSubmit}
+              disabled={blockers.length > 0}
+              aria-describedby={blockers.length > 0 ? 'submit-blockers' : undefined}
+              className="min-h-11 w-full rounded-lg bg-emerald-700 px-4 font-semibold text-white disabled:cursor-not-allowed disabled:bg-gray-300 disabled:text-gray-500"
+            >
+              Enviar pedido
+            </button>
           </footer>
         </>
       )}

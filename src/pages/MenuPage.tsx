@@ -1,5 +1,5 @@
 import { allergenLabel } from '../data/allergens'
-import type { AllergyDeclaration, MenuItem } from '../data/types'
+import type { AllergyDeclaration, MenuItem, Order } from '../data/types'
 import { CartButton } from '../components/CartButton'
 import { CategoryNav } from '../components/CategoryNav'
 import { DishCard } from '../components/DishCard'
@@ -20,11 +20,13 @@ interface MenuPageProps {
   cartCount: number
   cartTotal: number
   cartHasConflicts: boolean
+  lastOrder: Order | null
   onFiltersChange: (filters: MenuFilters) => void
   onEditAllergies: () => void
   onOpenCart: () => void
   onOpenDish: (item: MenuItem) => void
   onAdd: (item: MenuItem) => void
+  onOpenLastOrder: () => void
 }
 
 export function MenuPage({
@@ -37,11 +39,13 @@ export function MenuPage({
   cartCount,
   cartTotal,
   cartHasConflicts,
+  lastOrder,
   onFiltersChange,
   onEditAllergies,
   onOpenCart,
   onOpenDish,
   onAdd,
+  onOpenLastOrder,
 }: MenuPageProps) {
   const summary =
     declaration.allergens.length === 0
@@ -62,6 +66,15 @@ export function MenuPage({
               Otras restricciones: {declaration.otherRestrictions}{' '}
               <span className="text-gray-600">(no se verifican automáticamente)</span>
             </p>
+          )}
+          {lastOrder && (
+            <button
+              type="button"
+              onClick={onOpenLastOrder}
+              className="mt-1 min-h-11 text-sm font-medium text-emerald-800 underline"
+            >
+              Ver mi último pedido (#{lastOrder.number}, mesa {lastOrder.table})
+            </button>
           )}
         </div>
         <button
