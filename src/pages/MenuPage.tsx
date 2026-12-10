@@ -19,6 +19,7 @@ interface MenuPageProps {
   totalCount: number
   cartCount: number
   cartTotal: number
+  cartHasConflicts: boolean
   onFiltersChange: (filters: MenuFilters) => void
   onEditAllergies: () => void
   onOpenCart: () => void
@@ -35,6 +36,7 @@ export function MenuPage({
   totalCount,
   cartCount,
   cartTotal,
+  cartHasConflicts,
   onFiltersChange,
   onEditAllergies,
   onOpenCart,
@@ -121,7 +123,12 @@ export function MenuPage({
         ))}
       </main>
 
-      <CartButton count={cartCount} total={cartTotal} onClick={onOpenCart} />
+      <CartButton
+        count={cartCount}
+        total={cartTotal}
+        warning={cartHasConflicts}
+        onClick={onOpenCart}
+      />
     </div>
   )
 }
