@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { menu } from './data/catalog'
-import type { AllergyDeclaration, MenuItem } from './data/types'
+import type { AllergyDeclaration, MenuItem, Order } from './data/types'
 import { useCart } from './hooks/useCart'
 import { AllergyPage } from './pages/AllergyPage'
 import { CartPage } from './pages/CartPage'
+import { ConfirmationPage } from './pages/ConfirmationPage'
 import { ConflictPage } from './pages/ConflictPage'
 import { DishDetailPage } from './pages/DishDetailPage'
 import { MenuPage } from './pages/MenuPage'
@@ -13,6 +14,8 @@ import { cartItemCount, cartTotal, resolveLines } from './utils/cart'
 import { findCartConflicts } from './utils/cartConflicts'
 import { EMPTY_FILTERS, filterItems, type MenuFilters } from './utils/filters'
 import { describeAllergens, getDishState, groupByCategory } from './utils/menu'
+import { addOrder, buildOrder, getSubmitBlockers, nextOrderNumber } from './utils/order'
+import { loadOrders, saveOrders } from './utils/orderStorage'
 import { parseTable } from './utils/table'
 
 const storage = browserStorage()
@@ -20,7 +23,11 @@ const table = parseTable(window.location.search)
 const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
 
 type View =
-  { name: 'menu' } | { name: 'cart' } | { name: 'conflicts' } | { name: 'detail'; itemId: string }
+  | { name: 'menu' }
+  | { name: 'cart' }
+  | { name: 'conflicts' }
+  | { name: 'detail'; itemId: string }
+  | { name: 'confirmation'; orderNumber: number }
 
 function App() {
   const [declaration, setDeclaration] = useState<AllergyDeclaration | null>(() =>
@@ -29,6 +36,7 @@ function App() {
   const [editing, setEditing] = useState(false)
   const [view, setView] = useState<View>({ name: 'menu' })
   const [filters, setFilters] = useState<MenuFilters>(EMPTY_FILTERS)
+  const [orders, setOrders] = useState<Order[]>(() => loadOrders(storage))
   const menuScroll = useRef(0)
   const cart = useCart(storage, orderableItemIds)
 
@@ -67,12 +75,40 @@ function App() {
 
   const resolved = resolveLines(cart.lines, menu.items)
   const conflicts = findCartConflicts(resolved, declaration.allergens)
+  const blockers = getSubmitBlockers(table, resolved, declaration)
 
   // Safety net: even if the UI offered the button by mistake, a dish that is
   // unavailable or conflicts with the declared allergies is never added.
   function handleAdd(item: MenuItem, quantity = 1) {
     if (declaration && getDishState(item, declaration.allergens).action === 'add') {
       cart.add(item.id, quantity)
+    }
+  }
+
+  // buildOrder checks the blockers again, so a disabled button is never the only protection
+  function handleSubmit() {
+    if (declaration === null) return
+    const result = buildOrder({
+      table,
+      lines: resolveLines(cart.lines, menu.items),
+      declaration,
+      number: nextOrderNumber(orders),
+      now: new Date(),
+    })
+    if (!result.ok) return
+    const next = addOrder(orders, result.order)
+    saveOrders(storage, next)
+    setOrders(next)
+    cart.clear()
+    show({ name: 'confirmation', orderNumber: result.order.number })
+  }
+
+  const lastOrder = orders.at(-1) ?? null
+
+  if (view.name === 'confirmation') {
+    const order = orders.find((candidate) => candidate.number === view.orderNumber)
+    if (order) {
+      return <ConfirmationPage order={order} onBack={() => show({ name: 'menu' })} />
     }
   }
 
@@ -96,10 +132,12 @@ function App() {
         declaration={declaration}
         table={table}
         conflicts={conflicts}
+        blockers={blockers}
         onBack={() => show({ name: 'menu' })}
         onChangeQuantity={cart.changeQuantity}
         onNoteChange={cart.setNote}
         onResolveConflicts={() => show({ name: 'conflicts' })}
+        onSubmit={handleSubmit}
       />
     )
   }
@@ -137,10 +175,14 @@ function App() {
       cartCount={cartItemCount(resolved)}
       cartTotal={cartTotal(resolved)}
       cartHasConflicts={conflicts.length > 0}
+      lastOrder={lastOrder}
       onFiltersChange={setFilters}
       onEditAllergies={() => setEditing(true)}
       onOpenCart={() => show({ name: 'cart' })}
       onOpenDish={(item) => show({ name: 'detail', itemId: item.id })}
+      onOpenLastOrder={() => {
+        if (lastOrder) show({ name: 'confirmation', orderNumber: lastOrder.number })
+      }}
       onAdd={handleAdd}
     />
   )

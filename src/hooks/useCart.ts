@@ -19,5 +19,6 @@ export function useCart(storage: Storage | null, orderableItemIds: readonly stri
     setNote: (lineId: string, note: string) =>
       setLines((current) => setNote(current, lineId, note)),
     remove: (lineId: string) => setLines((current) => removeLine(current, lineId)),
+    clear: () => setLines([]),
   }
 }
