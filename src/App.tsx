@@ -17,6 +17,8 @@ import { describeAllergens, getDishState, groupByCategory } from './utils/menu'
 import { addOrder, buildOrder, getSubmitBlockers, nextOrderNumber } from './utils/order'
 import { loadOrders, saveOrders } from './utils/orderStorage'
 import { parseTable } from './utils/table'
+import { RESTAURANT } from './data/restaurant'
+import { useChatbot } from './hooks/useChatbot'
 
 const storage = browserStorage()
 const table = parseTable(window.location.search)
@@ -39,6 +41,13 @@ function App() {
   const [orders, setOrders] = useState<Order[]>(() => loadOrders(storage))
   const menuScroll = useRef(0)
   const cart = useCart(storage, orderableItemIds)
+
+  const chat = useChatbot({
+    menu,
+    declaredAllergens: declaration?.allergens ?? [],
+    hours: RESTAURANT.hours,
+    payment: RESTAURANT.payment,
+  })
 
   // Leaving the menu remembers where the diner was, coming back restores it
   function show(next: View) {
@@ -178,6 +187,8 @@ function App() {
       lastOrder={lastOrder}
       onFiltersChange={setFilters}
       onEditAllergies={() => setEditing(true)}
+      chatMessages={chat.messages}
+      onAsk={chat.ask}
       onOpenCart={() => show({ name: 'cart' })}
       onOpenDish={(item) => show({ name: 'detail', itemId: item.id })}
       onOpenLastOrder={() => {
