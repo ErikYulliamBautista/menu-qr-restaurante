@@ -9,6 +9,8 @@ import { TableNotice } from '../components/TableNotice'
 import { EMPTY_FILTERS, type MenuFilters } from '../utils/filters'
 import { getDishState, type CategoryGroup } from '../utils/menu'
 import type { TableResult } from '../utils/table'
+import { ChatWidget } from '../components/ChatWidget'
+import type { ChatMessage } from '../utils/chatbot'
 
 interface MenuPageProps {
   groups: CategoryGroup[]
@@ -21,12 +23,14 @@ interface MenuPageProps {
   cartTotal: number
   cartHasConflicts: boolean
   lastOrder: Order | null
+  chatMessages: ChatMessage[]
   onFiltersChange: (filters: MenuFilters) => void
   onEditAllergies: () => void
   onOpenCart: () => void
   onOpenDish: (item: MenuItem) => void
   onAdd: (item: MenuItem) => void
   onOpenLastOrder: () => void
+  onAsk: (question: string) => void
 }
 
 export function MenuPage({
@@ -40,12 +44,14 @@ export function MenuPage({
   cartTotal,
   cartHasConflicts,
   lastOrder,
+  chatMessages,
   onFiltersChange,
   onEditAllergies,
   onOpenCart,
   onOpenDish,
   onAdd,
   onOpenLastOrder,
+  onAsk,
 }: MenuPageProps) {
   const summary =
     declaration.allergens.length === 0
@@ -53,7 +59,7 @@ export function MenuPage({
       : declaration.allergens.map(allergenLabel).join(', ')
 
   return (
-    <div className="mx-auto min-h-screen max-w-md bg-gray-50 pb-24">
+    <div className="mx-auto min-h-screen max-w-md bg-gray-50 pb-40">
       <header className="flex items-start justify-between gap-3 border-b border-gray-200 bg-white px-4 py-3">
         <div>
           <h1 className="text-lg font-bold text-emerald-700">Menú QR</h1>
@@ -135,6 +141,7 @@ export function MenuPage({
           </section>
         ))}
       </main>
+      <ChatWidget messages={chatMessages} onAsk={onAsk} />
 
       <CartButton
         count={cartCount}
