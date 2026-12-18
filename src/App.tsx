@@ -1,7 +1,10 @@
-import { useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { menu } from './data/catalog'
+import { RESTAURANT } from './data/restaurant'
 import type { AllergyDeclaration, MenuItem, Order } from './data/types'
 import { useCart } from './hooks/useCart'
+import { useChatbot } from './hooks/useChatbot'
+import { useRoute } from './hooks/useRoute'
 import { AllergyPage } from './pages/AllergyPage'
 import { CartPage } from './pages/CartPage'
 import { ConfirmationPage } from './pages/ConfirmationPage'
@@ -16,32 +19,29 @@ import { EMPTY_FILTERS, filterItems, type MenuFilters } from './utils/filters'
 import { describeAllergens, getDishState, groupByCategory } from './utils/menu'
 import { addOrder, buildOrder, getSubmitBlockers, nextOrderNumber } from './utils/order'
 import { loadOrders, saveOrders } from './utils/orderStorage'
+import { formatRoute, resolveRoute, type Route } from './utils/routes'
 import { parseTable } from './utils/table'
-import { RESTAURANT } from './data/restaurant'
-import { useChatbot } from './hooks/useChatbot'
 
 const storage = browserStorage()
 const table = parseTable(window.location.search)
 const orderableItemIds = menu.items.filter((item) => item.available).map((item) => item.id)
-
-type View =
-  | { name: 'menu' }
-  | { name: 'cart' }
-  | { name: 'conflicts' }
-  | { name: 'detail'; itemId: string }
-  | { name: 'confirmation'; orderNumber: number }
+const allItemIds = menu.items.map((item) => item.id)
 
 function App() {
   const [declaration, setDeclaration] = useState<AllergyDeclaration | null>(() =>
     loadDeclaration(storage),
   )
-  const [editing, setEditing] = useState(false)
-  const [view, setView] = useState<View>({ name: 'menu' })
   const [filters, setFilters] = useState<MenuFilters>(EMPTY_FILTERS)
   const [orders, setOrders] = useState<Order[]>(() => loadOrders(storage))
   const menuScroll = useRef(0)
-  const cart = useCart(storage, orderableItemIds)
 
+  // Called right before the screen changes, while the menu is still on display
+  const rememberMenuScroll = useCallback((from: Route) => {
+    if (from.name === 'menu') menuScroll.current = window.scrollY
+  }, [])
+
+  const { route, navigate, goToMenu } = useRoute(rememberMenuScroll)
+  const cart = useCart(storage, orderableItemIds)
   const chat = useChatbot({
     menu,
     declaredAllergens: declaration?.allergens ?? [],
@@ -49,19 +49,25 @@ function App() {
     payment: RESTAURANT.payment,
   })
 
-  // Leaving the menu remembers where the diner was, coming back restores it
-  function show(next: View) {
-    if (view.name === 'menu') menuScroll.current = window.scrollY
-    setView(next)
-    if (next.name === 'menu') {
-      const y = menuScroll.current
-      requestAnimationFrame(() => window.scrollTo(0, y))
-    } else {
-      window.scrollTo(0, 0)
-    }
-  }
+  // A route that points to something that does not exist becomes the menu
+  const shown = resolveRoute(route, {
+    itemIds: allItemIds,
+    orderNumbers: orders.map((order) => order.number),
+  })
+  const shownKey = formatRoute(shown)
+  const needsRedirect = shownKey !== formatRoute(route)
 
-  if (declaration === null || editing) {
+  useEffect(() => {
+    if (needsRedirect) navigate({ name: 'menu' }, { replace: true })
+  }, [needsRedirect, navigate])
+
+  // The menu comes back where it was left, every other screen starts at the top
+  const isMenu = shown.name === 'menu'
+  useLayoutEffect(() => {
+    window.scrollTo(0, isMenu ? menuScroll.current : 0)
+  }, [shownKey, isMenu])
+
+  if (declaration === null || shown.name === 'allergies') {
     return (
       <AllergyPage
         initial={declaration}
@@ -69,15 +75,15 @@ function App() {
         onConfirm={(confirmed) => {
           saveDeclaration(storage, confirmed)
           setDeclaration(confirmed)
-          setEditing(false)
           // The whole cart is checked again against the new declaration
           const found = findCartConflicts(resolveLines(cart.lines, menu.items), confirmed.allergens)
           if (found.length > 0) {
-            setView({ name: 'conflicts' })
-            window.scrollTo(0, 0)
+            navigate({ name: 'conflicts' }, { replace: true })
+          } else if (shown.name === 'allergies') {
+            goToMenu()
           }
         }}
-        onCancel={declaration ? () => setEditing(false) : undefined}
+        onCancel={declaration ? goToMenu : undefined}
       />
     )
   }
@@ -109,32 +115,31 @@ function App() {
     saveOrders(storage, next)
     setOrders(next)
     cart.clear()
-    show({ name: 'confirmation', orderNumber: result.order.number })
+    // Replaces the cart entry, so Back from the confirmation leads to the menu
+    navigate({ name: 'confirmation', orderNumber: result.order.number }, { replace: true })
   }
 
   const lastOrder = orders.at(-1) ?? null
 
-  if (view.name === 'confirmation') {
-    const order = orders.find((candidate) => candidate.number === view.orderNumber)
-    if (order) {
-      return <ConfirmationPage order={order} onBack={() => show({ name: 'menu' })} />
-    }
+  if (shown.name === 'confirmation') {
+    const order = orders.find((candidate) => candidate.number === shown.orderNumber)
+    if (order) return <ConfirmationPage order={order} onBack={goToMenu} />
   }
 
-  if (view.name === 'conflicts') {
+  if (shown.name === 'conflicts') {
     return (
       <ConflictPage
         conflicts={conflicts}
         table={table}
         onRemove={cart.remove}
-        onEditAllergies={() => setEditing(true)}
-        onViewCart={() => show({ name: 'cart' })}
-        onBack={() => show({ name: 'menu' })}
+        onEditAllergies={() => navigate({ name: 'allergies' }, { replace: true })}
+        onViewCart={() => navigate({ name: 'cart' })}
+        onBack={goToMenu}
       />
     )
   }
 
-  if (view.name === 'cart') {
+  if (shown.name === 'cart') {
     return (
       <CartPage
         lines={resolved}
@@ -142,17 +147,17 @@ function App() {
         table={table}
         conflicts={conflicts}
         blockers={blockers}
-        onBack={() => show({ name: 'menu' })}
+        onBack={goToMenu}
         onChangeQuantity={cart.changeQuantity}
         onNoteChange={cart.setNote}
-        onResolveConflicts={() => show({ name: 'conflicts' })}
+        onResolveConflicts={() => navigate({ name: 'conflicts' })}
         onSubmit={handleSubmit}
       />
     )
   }
 
-  if (view.name === 'detail') {
-    const item = menu.items.find((candidate) => candidate.id === view.itemId)
+  if (shown.name === 'detail') {
+    const item = menu.items.find((candidate) => candidate.id === shown.itemId)
     if (item) {
       return (
         <DishDetailPage
@@ -160,10 +165,10 @@ function App() {
           state={getDishState(item, declaration.allergens)}
           allergens={describeAllergens(item, declaration.allergens)}
           table={table}
-          onBack={() => show({ name: 'menu' })}
+          onBack={goToMenu}
           onAdd={(quantity) => {
             handleAdd(item, quantity)
-            show({ name: 'menu' })
+            goToMenu()
           }}
         />
       )
@@ -185,14 +190,14 @@ function App() {
       cartTotal={cartTotal(resolved)}
       cartHasConflicts={conflicts.length > 0}
       lastOrder={lastOrder}
-      onFiltersChange={setFilters}
-      onEditAllergies={() => setEditing(true)}
       chatMessages={chat.messages}
       onAsk={chat.ask}
-      onOpenCart={() => show({ name: 'cart' })}
-      onOpenDish={(item) => show({ name: 'detail', itemId: item.id })}
+      onFiltersChange={setFilters}
+      onEditAllergies={() => navigate({ name: 'allergies' })}
+      onOpenCart={() => navigate({ name: 'cart' })}
+      onOpenDish={(item) => navigate({ name: 'detail', itemId: item.id })}
       onOpenLastOrder={() => {
-        if (lastOrder) show({ name: 'confirmation', orderNumber: lastOrder.number })
+        if (lastOrder) navigate({ name: 'confirmation', orderNumber: lastOrder.number })
       }}
       onAdd={handleAdd}
     />
